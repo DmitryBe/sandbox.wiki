@@ -37,6 +37,7 @@
   ]
 }
 ```
+artefact can be found inside running container by path /artefacts/*.*
 
 > upload artefact (file) to marathon (marathon_artefact_upload.sh)
 
@@ -48,3 +49,6 @@ MARATHON_MASTER="http://marathon.prod-ccm-v2.hli.io"
 
 curl -include -XPOST "$MARATHON_MASTER/v2/artifacts" --form file=@$1
 ```
+
+### download manually
+`curl -s http://marathon.prod-ccm-v2.hli.io/v2/artifacts/artefact_name.xml -s artefact_name.xml`
