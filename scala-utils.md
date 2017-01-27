@@ -26,6 +26,7 @@ time(unit="ms"){
 
 ### unbox Future[Option]
 
+1. for comprehension
 ```scala
 // assume we have functions with output Future[Option]
 val fa: Future[Option[String]] = Future{throw new Exception("result1")}
