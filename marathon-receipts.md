@@ -38,6 +38,9 @@
 ```
 > artefact can be found inside running container by path /artefacts/*.*
 
+### upload app config
+`curl -include -XPUT "$MARATHON_MASTER/v2/groups?force=true" -d @$1`
+
 ### upload artefact (file) to marathon (marathon_artefact_upload.sh)
 ```bash
 #!/bin/bash
