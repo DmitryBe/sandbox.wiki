@@ -2,28 +2,24 @@
 
 ```json
 {
-  "id": "/luigi",
+  "id": "/group_name",
   "apps": [
     {
-        "id": "cohort-worker",
+        "id": "app-name",
         "cpus": 0.2,
-        "mem": 4000,
-        "instances": 5,
-        "cmd": "./start_worker.sh",
-        "constraints": [ [ "layer", "LIKE", "persistent" ] ],
+        "mem": 1000,
+        "instances": 1,
+        "cmd": "./start_something.sh",
+        "constraints": [ [ "layer", "LIKE", "mesos_layer_name" ] ],
         "container": {
             "docker": {
                 "forcePullImage": true,
-                "image": "docker-dev.hli.io/ccm/hli-luigi-extend-spark:0.0.1",
+                "image": "docker_image_path:0.0.1",
                 "network": "HOST",
                 "parameters": [
                     {
                         "key": "env",
-                        "value": "RABBIT_RABBITMQ_URL=amqp://qs:password@10.1.39.184:5672/"
-                    },
-                    {
-                        "key": "env",
-                        "value": "RABBIT_QUEUE=cohort_luigi"
+                        "value": "KEY=amqp://user:password@10.1.39.184:5672/"
                     }
                 ],
                 "privileged": false
@@ -31,14 +27,24 @@
             "type": "DOCKER"
         },
         "labels": {
-            "appname": "luigi_worker",
+            "appname": "app_worker",
             "traefik.enable": "false"
         },
         "uris": [
-            "http://marathon.prod-ccm-v2.hli.io/v2/artifacts/hive-site.xml",
-            "http://marathon.prod-ccm-v2.hli.io/v2/artifacts/luigi.cfg"
+            "http://marathon.prod-ccm-v2.hli.io/v2/artifacts/artefact_name.xml"
         ]
     }
   ]
 }
+```
+
+> upload artefact (file) to marathon (marathon_artefact_upload.sh)
+
+```bash
+#!/bin/bash
+
+# Upload artifacts to marathon
+MARATHON_MASTER="http://marathon.prod-ccm-v2.hli.io"
+
+curl -include -XPOST "$MARATHON_MASTER/v2/artifacts" --form file=@$1
 ```
