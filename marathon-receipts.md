@@ -1,5 +1,4 @@
-> marathon group config example
-
+### marathon group config example
 ```json
 {
   "id": "/group_name",
