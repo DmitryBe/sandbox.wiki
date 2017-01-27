@@ -36,10 +36,9 @@
   ]
 }
 ```
-artefact can be found inside running container by path /artefacts/*.*
+> artefact can be found inside running container by path /artefacts/*.*
 
-> upload artefact (file) to marathon (marathon_artefact_upload.sh)
-
+### upload artefact (file) to marathon (marathon_artefact_upload.sh)
 ```bash
 #!/bin/bash
 
