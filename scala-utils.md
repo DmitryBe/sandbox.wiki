@@ -1,3 +1,4 @@
+### measure code execution time
 ```scala
 def time[R](unit: String = "ms")(block: => R): R = { 
     val t0 = System.nanoTime()
